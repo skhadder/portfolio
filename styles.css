@@ -318,3 +318,74 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.01em; }
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.is-visible { opacity: 1; transform: none; }
 }
+
+/* ===== Mobile (iPhone) — all rules scoped to max-width 640px; desktop untouched ===== */
+@media (max-width: 640px) {
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, video, canvas { max-width: 100%; }
+
+  /* 1. Nav */
+  .nav-wrap { padding: 12px 12px 0; top: 8px; }
+  .nav { padding: 6px; justify-content: center; }
+  .brand { display: none; }
+  .nav nav { justify-content: center; gap: 0; font-size: 13px; }
+  .navlink, .contact { padding: 8px 10px; font-size: 13px; }
+
+  /* 2. Hero */
+  .hero { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 44px; padding: 32px 16px 56px; }
+  .hero-bridge { display: none; }
+  .hero-card { width: min(520px, 92vw) !important; }
+  .hero-text { gap: 4px !important; left: 10% !important; right: 8% !important; bottom: 8% !important; }
+  .hero-text h1 { font-size: 26px !important; }
+  .hero-text > span:not(.now-pill) { font-size: 14px !important; }
+  .hero-text p { font-size: 12px !important; line-height: 1.45 !important; margin-top: 6px !important; max-width: none !important; }
+  .hero-text > div { font-size: 10px !important; margin-top: 8px !important; grid-template-columns: 54px 1fr !important; }
+  .now-pill { font-size: 9px; letter-spacing: 0; gap: 6px; padding: 4px 9px 4px 8px; margin-bottom: 4px; }
+  .polaroid { width: 200px; margin: 0; transform: rotate(5deg); }
+  .polaroid .clip { left: 62px; top: -40px; width: 76px; }
+
+  /* 3. Section headers */
+  .section h2, .band h2, .h2-sm { font-size: 32px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .section-sub { font-size: 15px; }
+
+  /* 9. Global padding */
+  .section { padding: 48px 16px; }
+  .band { padding: 48px 16px; }
+
+  /* 4. Education rows */
+  .spec-row > span { padding: 8px 12px; }
+  .spec-row > .spec-title { padding-top: 0; }
+  .spec-title { align-items: center; }
+
+  /* 5. Experience */
+  .timeline { padding-left: 20px; }
+  .job { padding: 18px 16px; }
+  .job .dot { left: -28px; top: 22px; }
+  .job.has-logo { padding-right: 64px; }
+  .job .logo-tile { width: 36px; height: 36px; top: 16px; right: 14px; }
+
+  /* 6. Projects */
+  .swatches { width: 100%; }
+  .swatch-row { flex-direction: column; align-items: center; width: 100%; gap: 20px; }
+  .swatches { gap: 20px; }
+  .pcard { width: 100%; max-width: 92vw; }
+  .swatch-detail, .swatch-detail.has-photos { flex-direction: column; flex-wrap: nowrap; max-width: 92vw; padding: 18px; gap: 20px; }
+  .swatch-detail .gallery, .swatch-detail .info, .swatch-detail .about, .swatch-detail .built { flex: none; width: 100%; }
+
+  /* 7. Skills */
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill { padding: 10px 10px; font-size: 12px; overflow-wrap: anywhere; }
+
+  /* 8. Contact */
+  .c-sec { display: block !important; }
+  .c-label { position: static !important; display: block; padding: 40px 16px 0; font-size: 12px; }
+  .c-leather { flex: none !important; width: auto; min-height: 0 !important; margin: 16px 16px 32px !important; padding: 32px 12px !important; }
+  .c-leather { display: block !important; }
+  .c-paper { width: min(420px, 100%) !important; margin: 0 auto; }
+  .c-talk { font-size: 44px !important; }
+  .c-paper a { font-size: 12.5px !important; gap: 8px !important; overflow-wrap: anywhere; word-break: break-word; }
+  .c-paper p { font-size: 18px !important; }
+  .c-star { width: 22% !important; }
+  .c-right { flex: none !important; min-height: 0 !important; padding: 0 0 32px !important; }
+}
