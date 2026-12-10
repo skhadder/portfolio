@@ -181,7 +181,8 @@ renderProjects();
   const ctx = cv.getContext('2d');
   const chars = ' .·:-=+*#';
   const cell = 16;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = window.matchMedia('(max-width: 640px)').matches;
+  const still = small || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let w = 0, h = 0;
   const m = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
 
@@ -191,11 +192,11 @@ renderProjects();
     cv.width = w * dpr; cv.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => { const nw = cv.clientWidth; if (small && nw === w) return; resize(); if (still) draw(0); });
   window.addEventListener('pointermove', (e) => {
     m.tx = e.clientX; m.ty = e.clientY;
     if (m.x < -999) { m.x = m.tx; m.y = m.ty; }
-    if (still) draw(0);
+    if (still && !small) draw(0);
   });
   document.addEventListener('pointerleave', () => { m.tx = -9999; m.ty = -9999; });
   resize();

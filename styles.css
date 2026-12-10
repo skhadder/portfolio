@@ -322,6 +322,11 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.01em; }
 /* ===== Mobile (iPhone) — all rules scoped to max-width 640px; desktop untouched ===== */
 @media (max-width: 640px) {
   html, body { overflow-x: hidden; max-width: 100%; }
+  .grain { display: none; }
+
+  /* Tabs: fill the row, wrap evenly inside the frame */
+  .tabs { align-self: stretch; width: 100%; border-radius: 22px; gap: 4px; }
+  .tab { flex: 1 1 auto; box-sizing: border-box; text-align: center; padding: 9px 10px; font-size: 12px; white-space: nowrap; }
   img, video, canvas { max-width: 100%; }
 
   /* 1. Nav */
