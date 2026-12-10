@@ -7,6 +7,13 @@ const el = (tag, cls, text) => {
   return n;
 };
 
+const logoTile = (name) => {
+  const t = el('span', 'logo-tile'); t.setAttribute('aria-hidden', 'true');
+  const img = document.createElement('img'); img.src = 'assets/logos/' + name + '.png'; img.alt = '';
+  t.append(img);
+  return t;
+};
+
 /* ---------- Tabs (Education + Skills) ---------- */
 function makeTabs(container, groups, onPick) {
   let active = 0;
@@ -38,7 +45,10 @@ makeTabs($('[data-group="edu"]'), D.education, (g) => {
   $('#edu-count').textContent = `${n} ${g.unit}${n === 1 ? '' : 's'}`;
   $('#edu-panel').replaceChildren(...g.items.map((it) => {
     const row = el('div', 'spec-row');
-    row.append(el('span', 'spec-date', it.meta), el('span', 'spec-title', it.title), el('span', 'spec-sub', it.sub));
+    const title = el('span', 'spec-title');
+    if (it.logo) { title.classList.add('has-logo'); title.append(logoTile(it.logo)); }
+    title.append(it.title);
+    row.append(el('span', 'spec-date', it.meta), title, el('span', 'spec-sub', it.sub));
     return row;
   }));
 });
@@ -52,6 +62,7 @@ makeTabs($('[data-group="skills"]'), D.skills, (g) => {
 $('#timeline').replaceChildren(...D.jobs.map((j) => {
   const card = el('div', 'job ivory');
   const dot = el('span', 'dot'); dot.setAttribute('aria-hidden', 'true');
+  if (j.logo) { card.classList.add('has-logo'); card.append(logoTile(j.logo)); }
   card.append(dot, el('p', 'caps', j.dates), el('h3', null, j.role), el('span', 'org', j.org), el('p', null, j.line));
   return card;
 }));
@@ -101,20 +112,33 @@ function renderProjects(scrollIntoView = false) {
   const cards = D.projects.map((p, i) => {
     const b = el('button', 'pcard'); b.type = 'button';
     b.setAttribute('aria-expanded', String(i === openIndex));
-    const well = el('img', 'silver'); well.src = 'assets/silver.jpg'; well.alt = '';
-    b.append(well, el('span', 'name', p.title), el('span', 'place', p.place), el('span', 'code', p.code));
+    if (p.logos && p.logos.length) {
+      const row = el('span', 'logos');
+      p.logos.forEach((n) => {
+        const t = el('span', 'ptile' + (n === 'yc' || n === 'hackhayward' ? ' fill' : ''));
+        const img = document.createElement('img'); img.src = 'assets/logos/' + n + '.png'; img.alt = '';
+        t.append(img); row.append(t);
+      });
+      b.append(row);
+    }
+    b.append(el('span', 'name', p.title), el('span', 'place', p.place), el('span', 'code', p.code));
+    if (p.stats && p.stats.length) {
+      const st = el('span', 'stats');
+      p.stats.slice(0, 2).forEach((s) => { const d = el('span', 'stat'); d.append(el('b', null, s.n), el('span', null, s.l)); st.append(d); });
+      b.append(st);
+    }
     b.addEventListener('click', () => {
       const opening = openIndex !== i;
       openIndex = opening ? i : -1;
       renderProjects(opening);
       // The cards are rebuilt on every click, so hand focus back to the new card without scrolling.
-      const same = $('#proj-top').children[i] || $('#proj-bottom').children[i - 2];
+      const same = $('#proj-top').children[i] || $('#proj-bottom').children[i - 3];
       if (same) same.focus({ preventScroll: true });
     });
     return b;
   });
-  $('#proj-top').replaceChildren(...cards.slice(0, 2));
-  $('#proj-bottom').replaceChildren(...cards.slice(2, 5));
+  $('#proj-top').replaceChildren(...cards.slice(0, 3));
+  $('#proj-bottom').replaceChildren(...cards.slice(3, 6));
   const det = $('#proj-detail');
   if (openIndex < 0) { det.hidden = true; return; }
   const p = D.projects[openIndex];
@@ -239,5 +263,17 @@ renderProjects();
     btn.setAttribute('aria-expanded', String(open));
     $('#contact-closed').style.display = open ? 'none' : 'contents';
     $('#contact-open').style.display = open ? 'contents' : 'none';
+  });
+})();
+
+/* ---------- Fade-up on scroll ---------- */
+(function reveal() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('#education, #experience, #projects, #skills, #contact').forEach((s) => {
+    s.classList.add('reveal');
+    io.observe(s);
   });
 })();
