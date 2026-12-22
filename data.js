@@ -67,13 +67,17 @@ window.PORTFOLIO = {
       "stats": [{ "n": "60s", "l": "per memo" }, { "n": "24h", "l": "to ship" }],
       "place": "HackHayward",
       "code": "03 · Hackathon · Mar 2026",
-      "desc": "An AI platform that generates VC-style memos with market sizing in 60 seconds. I scoped the MVP and sequenced workstreams to ship in 24 hours, orchestrating 6 parallel LLM calls and an 8-dimension viability score.",
+      "desc": "An AI platform that generates VC-style memos with market sizing in about 60 seconds. I came up with the concept, scoped the MVP, and built the design system and frontend. We shipped it as a team of two in 24 hours.",
       "tech": ["Next.js 15", "TypeScript", "Perplexity API", "Vercel"],
+      "accent": "#1C7A69",
       "github": "https://github.com/skhadder/Validate-IQ",
       "photos": [
+        { "src": "assets/projects/verdict-cover.png", "caption": "Built by a team of two at HackHayward 2026." },
         { "src": "assets/projects/verdict-1.png", "caption": "Verdict, built for builders. Venture-grade diligence in 60 seconds." },
         { "src": "assets/projects/verdict-2.png", "caption": "Every memo breaks down market size, competitors, risks and who'll pay, so founders can defend an idea in the room." },
-        { "src": "assets/projects/verdict-3.png", "caption": "The workspace, where memos are created, saved and revisited." }
+        { "src": "assets/projects/verdict-3.png", "caption": "The workspace, where memos are created, saved and revisited." },
+        { "src": "assets/projects/verdict-how.png", "caption": "The pipeline: describe the idea, research the market, score it, decide." },
+        { "src": "assets/projects/verdict-team.png", "caption": "Built with Dhwanil Ranpura." }
       ]
     },
     {
