@@ -51,7 +51,7 @@ window.PORTFOLIO = {
       "desc": "A safety net for AI shopping agents. When an agent buys something, Proxy reads the confirmation email and Stripe charge, compares them to what the user actually asked for, and flags anything that doesn’t match. The user gets an iMessage alert via Inkbox to approve or cancel, and mismatched charges are reversed before the refund window closes.",
       "tech": ["TypeScript", "MCP", "Stripe API", "Inkbox", "Vitest"],
       "accent": "#5650D0",
-      "github": "https://github.com/karan6705/proxy",
+      "github": "https://github.com/karan6705/tripwire",
       "photos": [
         { "src": "assets/projects/proxy-1.png", "caption": "Built by a team of three at Y Combinator’s “Make Something Agents Want” hackathon." },
         { "src": "assets/projects/proxy-2.png", "caption": "The loop: log the request, check the receipts, ask the human, undo the mistake." },
