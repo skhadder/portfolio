@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Source for assets/projects/research-1.png to research-6.png. Each .card is one 1600x1000 image; open with #1 to #6 to show a single card. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research Intelligence Agent · cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { background: #EAE3D6; font-family: Geist, system-ui, sans-serif; color: #0C1B3A; }
+.card { position: relative; width: 1600px; height: 1000px; padding: 72px 164px 80px; /* wide sides keep text clear of the gallery arrows */ overflow: hidden; background: linear-gradient(180deg, #FFFFFF, #EEF3FB); display: flex; flex-direction: column; }
+.label { font: 600 34px 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #00338D; }
+h1 { margin-top: 22px; font-weight: 800; font-size: 82px; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+p { font-size: 44px; line-height: 1.35; color: #3B4458; text-wrap: pretty; }
+.end { margin-top: auto; }
+.clay { color: #00338D; }
+
+.cover { background: #00338D; }
+.cover .label, .cover p { color: #FFFFFF; }
+.cover h1 { color: #FFFFFF; font-size: 136px; text-transform: uppercase; line-height: .96; }
+.cover p { font-size: 50px; }
+
+.steps { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid #BECBE2; }
+.step { padding: 34px 30px 34px 0; border-bottom: 2px solid #BECBE2; }
+.step:nth-child(even) { padding-left: 40px; border-left: 2px solid #BECBE2; }
+.step:nth-child(n+3) { border-bottom: 0; padding-bottom: 0; }
+.step b { display: block; font-size: 56px; font-weight: 600; letter-spacing: -.015em; }
+.step b span { color: #00338D; margin-right: 22px; }
+.step p { margin-top: 10px; font-size: 42px; line-height: 1.3; }
+
+.step strong { font-weight: 800; color: #00338D; }
+
+.nums { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
+.nums b { display: block; font-size: 150px; font-weight: 800; letter-spacing: -.045em; line-height: 1; color: #00338D; }
+.nums span { display: block; margin-top: 14px; font-size: 44px; color: #3B4458; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { padding-bottom: 18px; font: 500 34px 'Geist Mono', monospace; color: #5A6478; text-align: right; }
+td { padding: 24px 0; border-top: 2px solid #BECBE2; text-align: right; font-size: 72px; color: #5A6478; }
+th:first-child, td:first-child { text-align: left; }
+td:first-child { font-size: 52px; font-weight: 500; color: #0C1B3A; }
+td.now { font-size: 108px; font-weight: 800; letter-spacing: -.03em; color: #00338D; line-height: 1; }
+
+.list > div { padding: 26px 0; border-top: 2px solid #BECBE2; }
+.list > div:last-child { padding-bottom: 0; }
+.list b { font-size: 50px; font-weight: 600; letter-spacing: -.015em; }
+.list p { margin-top: 4px; font-size: 40px; line-height: 1.3; }
+.people h2 { font-size: 50px; font-weight: 800; letter-spacing: -.02em; color: #00338D; }
+.people img { display: block; object-fit: cover; border-radius: 12px; }
+.people b { display: block; font-weight: 700; font-size: 40px; line-height: 1.12; letter-spacing: -.015em; }
+.people span { display: block; margin-top: 8px; font-size: 32px; color: #3B4458; white-space: nowrap; }
+.team { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.team img { width: 100%; aspect-ratio: 1; margin-bottom: 18px; }
+.thanks { margin-top: 28px; padding-top: 0; display: flex; justify-content: space-between; }
+.thanks > div { display: flex; align-items: center; gap: 22px; }
+.thanks img { width: 160px; height: 160px; }
+.thanks b { font-size: 36px; }
+</style>
+</head>
+<body>
+
+<section class="card cover">
+  <div class="label">KPMG × Break Through Tech</div>
+  <h1 class="end">Research<br>Intelligence<br>Agent</h1>
+  <p style="margin-top: 44px">AI research moves faster than consultants can read it.<br>Ask a question, get cited insights from arXiv papers.</p>
+</section>
+
+<section class="card">
+  <div class="label">How it works</div>
+  <h1>From arXiv PDF to cited insight</h1>
+  <div class="steps end">
+    <div class="step"><b><span>1</span>Prepare</b><p>Clean PDFs with <strong>pypdf</strong> and split them into chunks</p></div>
+    <div class="step"><b><span>2</span>Embed</b><p>Encode with <strong>MiniLM</strong> and store in <strong>ChromaDB</strong></p></div>
+    <div class="step"><b><span>3</span>Retrieve</b><p>Rank the passages most relevant to a question</p></div>
+    <div class="step"><b><span>4</span>Translate</b><p><strong>LangChain</strong> and <strong>Groq</strong> write cited summaries</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="label">Benchmark</div>
+  <h1>A fixed test, so every change could be measured</h1>
+  <div class="nums end">
+    <div><b>50</b><span>arXiv papers</span></div>
+    <div><b>6,379</b><span>text chunks</span></div>
+    <div><b>26</b><span>benchmark questions</span></div>
+  </div>
+  <p style="margin-top: 60px; padding-top: 34px; border-top: 2px solid #BECBE2">20 questions draw on one paper and 6 on several.<br>13 more test out-of-scope handling.</p>
+</section>
+
+<section class="card">
+  <div class="label">Results</div>
+  <h1>Better retrieval, more reliable citations</h1>
+  <table class="end">
+    <tr><th></th><th>Before</th><th>After</th></tr>
+    <tr><td>Recall@5</td><td>84.6%</td><td class="now">90.4%</td></tr>
+    <tr><td>Mean reciprocal rank</td><td>0.761</td><td class="now">0.835</td></tr>
+  </table>
+  <p style="padding-top: 34px; border-top: 2px solid #BECBE2; font-size: 42px">Refined prompts also raised citation precision to 89.1% (+4.3 pts) and citation recall to 78.5% (+4.8 pts).</p>
+</section>
+
+<section class="card">
+  <div class="label">What we learned</div>
+  <h1>Good answers start long before the LLM</h1>
+  <div class="list end">
+    <div><b>Clean input matters</b><p>PDF extraction and chunking shape everything retrieved later.</p></div>
+    <div><b>People still check the claims</b><p>Grounded prompts help, but human validation is essential.</p></div>
+    <div><b class="clay">Next</b><p>Ingest new papers automatically and use KPMG’s approved AI API.</p></div>
+  </div>
+</section>
+
+<section class="card people">
+  <h2>The team</h2>
+  <div class="team">
+    <div><img src="research-agent-people/nathanielle.jpg" alt=""><b>Nathanielle<br>Onchengco</b><span>Stony Brook</span></div>
+    <div><img src="research-agent-people/amy.jpg" alt=""><b>Amy<br>Weston</b><span>Virginia Tech</span></div>
+    <div><img src="research-agent-people/arsenii.jpg" alt=""><b>Arsenii<br>Chan</b><span>City College of NY</span></div>
+    <div><img src="research-agent-people/sarah.jpg" alt=""><b>Sarah<br>Khadder</b><span>San José State</span></div>
+  </div>
+  <h2 class="end">Thank you to our coach and challenge advisors</h2>
+  <div class="thanks">
+    <div><img src="research-agent-people/alexandra.jpg" alt=""><b>Alexandra<br>Ladyzhensky</b></div>
+    <div><img src="research-agent-people/ari.jpg" alt=""><b>Ari<br>Krause</b></div>
+    <div><img src="research-agent-people/abhinav.jpg" alt=""><b>Abhinav<br>Raghunathan</b></div>
+  </div>
+</section>
+
+<script>
+  const n = Number(location.hash.slice(1));
+  if (n) document.querySelectorAll('.card').forEach((c, i) => { c.hidden = i !== n - 1; if (c.hidden) c.style.display = 'none'; });
+</script>
+</body>
+</html>

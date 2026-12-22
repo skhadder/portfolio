@@ -148,6 +148,8 @@ function renderProjects(scrollIntoView = false) {
   p.tech.forEach(t => tags.appendChild(el('span', null, t)));
   const gh = el('a', 'gh'); gh.href = p.github; gh.target = '_blank'; gh.rel = 'noopener'; gh.innerHTML = GH_ICON + 'View on GitHub';
   built.append(el('span', 'caps', 'Built with'), tags, gh);
+  // Optional per-project color for the tech tags
+  det.style.setProperty('--tag', p.accent || 'var(--ink)');
   const photos = Array.isArray(p.photos) ? p.photos : [];
   if (photos.length) {
     const info = el('div', 'info'); info.append(about, built);

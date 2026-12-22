@@ -242,7 +242,7 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.01em; }
 .swatch-detail .built { flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px; }
 .swatch-detail h3 { margin: 0; font-weight: 800; font-size: 22px; text-transform: uppercase; color: #111; }
 .swatch-detail p { margin: 0; font-size: 15px; line-height: 1.65; }
-.swatch-detail .tags span { font-family: var(--mono); padding: 4px 8px; border: 1px solid #D6CBB7; border-radius: 3px; font-size: 12px; background: none; }
+.swatch-detail .tags span { font-family: var(--mono); font-weight: 700; color: var(--tag, var(--ink)); padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--tag, var(--ink)) 35%, transparent); border-radius: 3px; font-size: 12px; background: none; }
 .pcard .silver { display: block; width: 100%; aspect-ratio: 806 / 748; object-fit: cover; }
 .pcard { padding: 12px 12px 22px; }
 
@@ -377,6 +377,14 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.01em; }
   .pcard { width: 100%; max-width: 92vw; }
   .swatch-detail, .swatch-detail.has-photos { flex-direction: column; flex-wrap: nowrap; max-width: 92vw; padding: 18px; gap: 20px; }
   .swatch-detail .gallery, .swatch-detail .info, .swatch-detail .about, .swatch-detail .built { flex: none; width: 100%; }
+
+  /* Gallery controls sit under the image so they never cover slide text */
+  .gal-main { aspect-ratio: auto; padding-bottom: 48px; background: none; }
+  .gal-media { position: relative; inset: auto; aspect-ratio: 16 / 10; background: #EDE6D8; border-radius: 2px; overflow: hidden; }
+  .gal-btn { top: auto; bottom: 2px; transform: none; background: #F1E9DB; box-shadow: none; }
+  .gal-btn.prev { left: 0; }
+  .gal-btn.next { right: 0; }
+  .gal-count { right: 50%; bottom: 10px; transform: translateX(50%); background: none; color: var(--muted); }
 
   /* 7. Skills */
   .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

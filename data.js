@@ -30,8 +30,17 @@ window.PORTFOLIO = {
       "place": "KPMG · AI Studio",
       "code": "01 · ML · Sept 2026",
       "desc": "A RAG-based LLM agent that translates arXiv research into business insights. Papers are embedded with Sentence Transformers into ChromaDB and evaluated on Recall@k and MRR, with scope aligned biweekly with a KPMG AI Architect.",
-      "tech": ["Python", "RAG", "Sentence Transformers", "ChromaDB"],
-      "github": "https://github.com/Break-Through-Tech/KPMG-1G-ai-research-intelligence-agent-for-business-insight-translation"
+      "tech": ["Python", "RAG", "LangChain", "Groq", "Sentence Transformers", "ChromaDB", "pypdf"],
+      "accent": "#00338D",
+      "github": "https://github.com/Break-Through-Tech/KPMG-1G-ai-research-intelligence-agent-for-business-insight-translation",
+      "photos": [
+        { "src": "assets/projects/research-1.png", "caption": "Built with a team of four Break Through Tech fellows for KPMG." },
+        { "src": "assets/projects/research-2.png", "caption": "The pipeline: prepare, embed, retrieve, translate." },
+        { "src": "assets/projects/research-3.png", "caption": "50 papers, 6,379 chunks and 26 benchmark questions, held fixed across versions." },
+        { "src": "assets/projects/research-4.png", "caption": "Hub correction, relevance filtering and per-paper chunk limits lifted Recall@5 from 84.6% to 90.4%." },
+        { "src": "assets/projects/research-5.png", "caption": "What we learned, and where the project could go next." },
+        { "src": "assets/projects/research-6.png", "caption": "Built with Nathanielle Onchengco, Amy Weston and Arsenii Chan. Thank you to Alexandra Ladyzhensky, Ari Krause and Abhinav Raghunathan." }
+      ]
     },
     {
       "title": "Proxy",
