@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Source for assets/projects/proxy-1.png to proxy-6.png. Each .card is one 1600x1000 image; open with #1 to #6 to show a single card. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proxy · cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { background: #EAE3D6; font-family: Geist, system-ui, sans-serif; color: #17152E; }
+.card { position: relative; width: 1600px; height: 1000px; padding: 72px 164px 80px; /* wide sides keep text clear of the gallery arrows */ overflow: hidden; background: linear-gradient(180deg, #FFFFFF, #F1F0FB); display: flex; flex-direction: column; }
+.label { font: 600 34px 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #5650D0; }
+h1 { margin-top: 22px; font-weight: 800; font-size: 82px; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+p { font-size: 44px; line-height: 1.35; color: #45435A; text-wrap: pretty; }
+strong { font-weight: 800; color: #5650D0; }
+.end { margin-top: auto; }
+
+.cover { background: linear-gradient(155deg, #D3CFF1 0%, #DAD6F0 38%, #E6E6E8 64%, #EDF3C4 100%); }
+.cover .label, .cover p { color: #17152E; }
+.cover h1 { font-size: 200px; text-transform: uppercase; line-height: .96; }
+.cover p { font-size: 50px; }
+.cover svg { position: absolute; right: 150px; top: 90px; width: 600px; }
+
+.steps { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid #CFCCEB; }
+.step { padding: 34px 30px 34px 0; border-bottom: 2px solid #CFCCEB; }
+.step:nth-child(even) { padding-left: 40px; border-left: 2px solid #CFCCEB; }
+.step:nth-child(n+3) { border-bottom: 0; padding-bottom: 0; }
+.step b { display: block; font-size: 56px; font-weight: 600; letter-spacing: -.015em; }
+.step b span { color: #5650D0; margin-right: 22px; }
+.step p { margin-top: 10px; font-size: 42px; line-height: 1.3; }
+
+.demo .text { width: 690px; height: 100%; display: flex; flex-direction: column; }
+.demo .phone { position: absolute; right: 164px; top: 72px; width: 520px; border-radius: 94px 94px 0 0; }
+
+.refund .row { display: flex; justify-content: space-between; align-items: flex-end; }
+.refund .big { font-size: 190px; font-weight: 800; letter-spacing: -.045em; line-height: 1; color: #1E8E3E; }
+.refund .shot { width: 640px; border-radius: 20px; }
+
+.nums { display: grid; grid-template-columns: repeat(2, 1fr); }
+.nums b { display: block; font-size: 150px; font-weight: 800; letter-spacing: -.045em; line-height: 1; color: #5650D0; }
+.nums b i { font-style: normal; font-weight: 500; font-size: 72px; letter-spacing: -.02em; color: #6A6880; }
+.nums span { display: block; margin-top: 14px; font-size: 44px; line-height: 1.25; color: #45435A; }
+
+.list > div { padding: 28px 0; border-top: 2px solid #CFCCEB; }
+.list > div:last-child { padding-bottom: 0; }
+.list b { font-size: 50px; font-weight: 600; letter-spacing: -.015em; }
+.list p { margin-top: 4px; font-size: 42px; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<section class="card cover">
+  <div class="label">Y Combinator Hackathon</div>
+  <svg aria-hidden="true" viewBox="0 0 640 600" fill="none" stroke="#17152E" stroke-width="2.5"><path d="M20 520 C 160 520, 160 300, 300 300 S 520 420, 520 260 S 360 60, 460 60 S 620 160, 600 260"/><circle cx="470" cy="150" r="90"/><circle cx="180" cy="470" r="60"/></svg>
+  <h1 class="end">Proxy</h1>
+  <p style="margin-top: 36px">AI agents book and buy for us, and make mistakes.<br>Proxy catches them and gets the money back.</p>
+</section>
+
+<section class="card">
+  <div class="label">How it works</div>
+  <h1>Catch it, ask once, undo it</h1>
+  <div class="steps end">
+    <div class="step"><b><span>1</span>Log</b><p>The agent records what you asked for, over <strong>MCP</strong></p></div>
+    <div class="step"><b><span>2</span>Check</b><p>Compare receipts and <strong>Stripe</strong> charges to the request</p></div>
+    <div class="step"><b><span>3</span>Ask</b><p>One iMessage through <strong>Inkbox</strong>: undo all, pick or keep</p></div>
+    <div class="step"><b><span>4</span>Undo</b><p>Get refunds from merchants’ agents over <strong>A2A</strong></p></div>
+  </div>
+</section>
+
+<section class="card demo">
+  <div class="text">
+    <div class="label">Demo: the mistake</div>
+    <h1>“11/3” can mean two dates</h1>
+    <p class="end">You meant March 11. Your agent booked November 3: flight, hotel and transfer.</p>
+    <p style="margin-top: 36px">Proxy doesn’t guess. It texts you, and one reply starts the undo.</p>
+  </div>
+  <img class="phone" src="proxy-shots/phone.png" alt="">
+</section>
+
+<section class="card refund">
+  <div class="label">Demo: the fix</div>
+  <h1>Refunded, corrected and rebooked for March 11</h1>
+  <div class="row end">
+    <div>
+      <div class="big">$1,144</div>
+      <p style="margin-top: 14px">recovered of $1,240</p>
+      <p style="margin-top: 40px; font-size: 34px">Simulated merchants,<br>Stripe test mode</p>
+    </div>
+    <img class="shot" src="proxy-shots/refunds.png" alt="">
+  </div>
+</section>
+
+<section class="card">
+  <div class="label">Results</div>
+  <h1>Tested on 34 scripted scenarios</h1>
+  <div class="nums end">
+    <div><b>39 <i>of 44</i></b><span>mistakes caught</span></div>
+    <div><b>40 <i>of 40</i></b><span>linked actions traced</span></div>
+  </div>
+  <p style="margin-top: 52px; padding-top: 34px; border-top: 2px solid #CFCCEB"><strong>What we learned:</strong> if the agent logs the wrong request, the receipts still match. Proxy needs your original words too.</p>
+</section>
+
+<section class="card">
+  <div class="label">The team</div>
+  <h1>Three people, one weekend</h1>
+  <div class="list end">
+    <div><b>Sarah</b><p>Inkbox channels, receipt capture, data</p></div>
+    <div><b>Karan</b><p>MCP server, orchestrator, Stripe</p></div>
+    <div><b>Dhwanil</b><p>Logic, merchant agents, evals</p></div>
+  </div>
+</section>
+
+<script>
+  const n = Number(location.hash.slice(1));
+  if (n) document.querySelectorAll('.card').forEach((c, i) => { c.hidden = i !== n - 1; if (c.hidden) c.style.display = 'none'; });
+</script>
+</body>
+</html>

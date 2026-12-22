@@ -50,11 +50,15 @@ window.PORTFOLIO = {
       "code": "02 · Hackathon · Oct 2026",
       "desc": "A safety net for AI shopping agents. When an agent buys something, Proxy reads the confirmation email and Stripe charge, compares them to what the user actually asked for, and flags anything that doesn’t match. The user gets an iMessage alert via Inkbox to approve or cancel, and mismatched charges are reversed before the refund window closes.",
       "tech": ["TypeScript", "MCP", "Stripe API", "Inkbox", "Vitest"],
+      "accent": "#5650D0",
       "github": "https://github.com/karan6705/proxy",
       "photos": [
-        { "src": "assets/projects/proxy-1.png", "caption": "Landing screen" },
-        { "src": "assets/projects/proxy-2.png", "caption": "iMessage approval flow" },
-        { "src": "assets/projects/proxy-3.png", "caption": "Screenshot 3 caption" }
+        { "src": "assets/projects/proxy-1.png", "caption": "Built by a team of three at Y Combinator’s “Make Something Agents Want” hackathon." },
+        { "src": "assets/projects/proxy-2.png", "caption": "The loop: log the request, check the receipts, ask the human, undo the mistake." },
+        { "src": "assets/projects/proxy-3.png", "caption": "Proxy spots an ambiguous date and asks over iMessage before undoing anything." },
+        { "src": "assets/projects/proxy-4.png", "caption": "$1,144 of $1,240 recovered in the demo, with simulated merchants and Stripe in test mode." },
+        { "src": "assets/projects/proxy-5.png", "caption": "39 of 44 mistakes caught across 34 scripted scenarios, and what we learned from testing." },
+        { "src": "assets/projects/proxy-6.png", "caption": "Built with Karan and Dhwanil." }
       ]
     },
     {
