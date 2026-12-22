@@ -94,7 +94,16 @@ window.PORTFOLIO = {
       "code": "05 · Network analysis · Dec 2026",
       "desc": "A 138-team, 761-matchup network built from API data and verified edge-for-edge against a second source. I implemented the Girvan-Newman loop, checked against NetworkX, recovering conferences at 0.981 ARI, and benchmarked 3 seasons against 50 random graphs each, finding small-world structure (σ = 3.96) with no hubs.",
       "tech": ["Python", "NetworkX", "scikit-learn", "REST API"],
-      "github": "https://github.com/skhadder"
+      "accent": "#2F6B45",
+      "github": "https://github.com/karan6705/college-football-network",
+      "photos": [
+        { "src": "assets/projects/football-1.png", "caption": "Final project for CS 176 at San José State, built by a team of three." },
+        { "src": "assets/projects/football-2.png", "caption": "The pipeline: collect the games, connect the teams, split the network, score the groups." },
+        { "src": "assets/projects/football-3.png", "caption": "The 2026 season before and after. Each color is a group found from the schedule; the two outlined teams are Notre Dame and UConn." },
+        { "src": "assets/projects/football-4.png", "caption": "The match with real conferences rose from 0.778 in 2000 to 0.981 in 2026." },
+        { "src": "assets/projects/football-5.png", "caption": "What three seasons of schedules say about college football." },
+        { "src": "assets/projects/football-6.png", "caption": "Built with Nimran Kazi and Karan Raval." }
+      ]
     },
     {
       "title": "Chore Assignment System",
